@@ -13,5 +13,4 @@ PUBLICAR EN GITHUB PAGES
 4. Selecciona la rama main y la carpeta /(root), y guarda.
 5. Espera a que GitHub publique el sitio.
 
-NOTA
-No incluye formulario ni botón de contacto. El contenido presenta el estudio como un proyecto en etapa inicial.
+
