@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<title>Taller Web — LABOTSIRC STUDIOS</title>
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="tool-top">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="Logo" width="40" height="40"><span>LABOTSIRC <small>STUDIOS</small></span></a>
+    <a class="btn sm ghost" href="../index.html#enfoque">← Volver</a>
+  </div>
+  <div class="tool-head">
+    <div class="mono accent">01 / BUILD</div>
+    <h1 style="margin-top:12px">Taller <em>Web</em></h1>
+    <p>Escribe HTML, CSS y JavaScript y mira el resultado al instante. Parte de una plantilla, copia el código o descarga tu página lista para publicar.</p>
+  </div>
+
+  <div class="tabs" id="tpls">
+    <button data-t="landing" class="on">Landing</button>
+    <button data-t="card">Tarjeta de perfil</button>
+    <button data-t="counter">Contador JS</button>
+    <button data-t="blank">En blanco</button>
+  </div>
+
+  <div class="grid2" style="margin-bottom:60px">
+    <div class="panel">
+      <div class="tabs" id="files">
+        <button data-f="html" class="on">HTML</button>
+        <button data-f="css">CSS</button>
+        <button data-f="js">JS</button>
+      </div>
+      <textarea id="code" class="code" spellcheck="false" aria-label="Editor de código"></textarea>
+      <div class="row-btn">
+        <button class="btn sm" id="run" type="button">▶ Ejecutar</button>
+        <button class="btn sm ghost" id="copy" type="button">Copiar todo</button>
+        <button class="btn sm ghost" id="dl" type="button">⬇ Descargar .html</button>
+        <button class="btn sm ghost" id="reset" type="button">Restablecer</button>
+      </div>
+    </div>
+    <div class="panel" style="display:flex;flex-direction:column">
+      <div class="mono muted" style="margin-bottom:12px">Vista previa en vivo</div>
+      <iframe id="pv" class="preview" title="Vista previa" sandbox="allow-scripts"></iframe>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var TPL={
+    landing:{
+html:'<header class="hero">\n  <h1>Tu idea, <span>en línea</span>.</h1>\n  <p>Una página simple, rápida y hecha a tu medida.</p>\n  <a href="#" id="cta">Empezar</a>\n</header>\n<section class="grid">\n  <div>Rápido</div><div>Claro</div><div>Tuyo</div>\n</section>',
+css:'body{margin:0;font-family:system-ui,sans-serif;background:#0b1020;color:#eaf0ff;text-align:center}\n.hero{padding:70px 20px}\nh1{font-size:2.6rem;margin:0 0 10px}\nh1 span{color:#5eb0ff}\np{color:#9fb0cf}\n#cta{display:inline-block;margin-top:18px;background:#2f8cff;color:#fff;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:600}\n.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 20px 40px}\n.grid div{background:#121a33;border:1px solid #243157;border-radius:12px;padding:26px}',
+js:'document.getElementById("cta").addEventListener("click",function(e){\n  e.preventDefault();\n  this.textContent="¡Listo! 🚀";\n});'},
+    card:{
+html:'<div class="card">\n  <div class="avatar">LS</div>\n  <h2>Tu Nombre</h2>\n  <p>Creador digital</p>\n  <button id="b">Seguir</button>\n</div>',
+css:'body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#0b1020,#16254d);font-family:system-ui,sans-serif;color:#fff}\n.card{background:#121a33;border:1px solid #2a3a6e;border-radius:20px;padding:30px 40px;text-align:center}\n.avatar{width:74px;height:74px;border-radius:50%;background:#2f8cff;display:grid;place-items:center;font-weight:700;font-size:1.4rem;margin:0 auto 12px}\nbutton{margin-top:10px;background:#2f8cff;color:#fff;border:0;padding:10px 22px;border-radius:10px;cursor:pointer}',
+js:'var b=document.getElementById("b"),on=false;\nb.onclick=function(){on=!on;b.textContent=on?"Siguiendo ✓":"Seguir"};'},
+    counter:{
+html:'<main>\n  <h1 id="n">0</h1>\n  <button id="minus">−</button>\n  <button id="plus">+</button>\n  <button id="zero">Reiniciar</button>\n</main>',
+css:'body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1020;color:#fff;font-family:system-ui,sans-serif;text-align:center}\nh1{font-size:5rem;margin:0 0 14px;color:#5eb0ff}\nbutton{font-size:1.2rem;background:#121a33;color:#fff;border:1px solid #2a3a6e;padding:10px 20px;border-radius:10px;cursor:pointer;margin:0 4px}\nbutton:hover{background:#2f8cff}',
+js:'var c=0,n=document.getElementById("n");\nfunction up(){n.textContent=c}\nplus.onclick=function(){c++;up()};\nminus.onclick=function(){c--;up()};\nzero.onclick=function(){c=0;up()};'},
+    blank:{html:'<h1>Hola mundo</h1>',css:'body{font-family:system-ui,sans-serif;padding:30px}',js:''}
+  };
+  var cur='landing',file='html',data={};
+  var ta=document.getElementById('code'),pv=document.getElementById('pv');
+  function load(t){cur=t;data={html:TPL[t].html,css:TPL[t].css,js:TPL[t].js};file='html';sync();run()}
+  function sync(){ta.value=data[file];
+    document.querySelectorAll('#files button').forEach(function(b){b.classList.toggle('on',b.dataset.f===file)});
+    document.querySelectorAll('#tpls button').forEach(function(b){b.classList.toggle('on',b.dataset.t===cur)})}
+  function doc(){return '<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>Mi página</title>\n<style>\n'+data.css+'\n</style>\n</head>\n<body>\n'+data.html+'\n<script>\n'+data.js.replace(/<\/script/gi,'<\\/script')+'\n<\/script>\n</body>\n</html>'}
+  function run(){pv.srcdoc=doc()}
+  function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},1800)}
+  ta.addEventListener('input',function(){data[file]=ta.value;clearTimeout(ta._t);ta._t=setTimeout(run,350)});
+  ta.addEventListener('keydown',function(e){if(e.key==='Tab'){e.preventDefault();var s=ta.selectionStart;ta.value=ta.value.slice(0,s)+'  '+ta.value.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+2;data[file]=ta.value}});
+  document.getElementById('tpls').addEventListener('click',function(e){var t=e.target.dataset.t;if(t)load(t)});
+  document.getElementById('files').addEventListener('click',function(e){var f=e.target.dataset.f;if(f){file=f;sync()}});
+  document.getElementById('run').onclick=function(){run();toast('Ejecutado')};
+  document.getElementById('reset').onclick=function(){load(cur);toast('Plantilla restablecida')};
+  document.getElementById('copy').onclick=function(){
+    var d=doc();
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(d).then(function(){toast('Código copiado')},function(){toast('No se pudo copiar')})}
+    else{var x=document.createElement('textarea');x.value=d;document.body.appendChild(x);x.select();try{document.execCommand('copy');toast('Código copiado')}catch(e){toast('No se pudo copiar')}x.remove()}
+  };
+  document.getElementById('dl').onclick=function(){
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc()],{type:'text/html'}));a.download='mi-pagina.html';
+    document.body.appendChild(a);a.click();a.remove();toast('Descargando mi-pagina.html')
+  };
+  load('landing');
+})();
+</script>
+</body>
+</html>

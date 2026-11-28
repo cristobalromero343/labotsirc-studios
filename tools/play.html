@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<title>Arcade — LABOTSIRC STUDIOS</title>
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap" style="padding-bottom:60px">
+  <div class="tool-top">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="Logo" width="40" height="40"><span>LABOTSIRC <small>STUDIOS</small></span></a>
+    <a class="btn sm ghost" href="../index.html#enfoque">← Volver</a>
+  </div>
+  <div class="tool-head">
+    <div class="mono accent">03 / PLAY</div>
+    <h1 style="margin-top:12px"><em>Arcade</em></h1>
+    <p>Prototipo jugable: Snake Neón. Usa las flechas o WASD, desliza en el celular o toca los botones. Tu récord se guarda en este navegador.</p>
+  </div>
+
+  <div class="hud"><span>PUNTOS <b id="sc">0</b></span><span>RÉCORD <b id="hi">0</b></span><span>NIVEL <b id="lv">1</b></span></div>
+  <canvas id="g" width="480" height="480" aria-label="Juego Snake"></canvas>
+  <div class="row-btn" style="justify-content:center">
+    <button class="btn sm" id="start" type="button">▶ Jugar</button>
+    <button class="btn sm ghost" id="pause" type="button">⏸ Pausa</button>
+  </div>
+  <div class="dpad">
+    <button class="u" data-d="u" aria-label="Arriba">▲</button>
+    <button class="l" data-d="l" aria-label="Izquierda">◀</button>
+    <button class="d" data-d="d" aria-label="Abajo">▼</button>
+    <button class="r" data-d="r" aria-label="Derecha">▶</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var cv=document.getElementById('g'),cx=cv.getContext('2d');
+  var N=20,S=cv.width/N;
+  var snake,dir,next,food,score,level,timer,running=false,paused=false,over=false;
+  var hi=0;try{hi=+localStorage.getItem('ls-snake-hi')||0}catch(e){}
+  var $=function(i){return document.getElementById(i)};
+  $('hi').textContent=hi;
+  var V={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
+
+  function reset(){
+    snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];dir=V.r;next=V.r;score=0;level=1;over=false;paused=false;
+    place();hud();
+  }
+  function place(){
+    do{food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}
+    while(snake.some(function(s){return s.x===food.x&&s.y===food.y}));
+  }
+  function hud(){$('sc').textContent=score;$('lv').textContent=level;$('hi').textContent=hi}
+  function speed(){return Math.max(60,150-(level-1)*12)}
+  function loop(){clearInterval(timer);timer=setInterval(step,speed())}
+  function step(){
+    if(paused||over)return;
+    dir=next;
+    var h={x:snake[0].x+dir[0],y:snake[0].y+dir[1]};
+    if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(function(s){return s.x===h.x&&s.y===h.y})){return end()}
+    snake.unshift(h);
+    if(h.x===food.x&&h.y===food.y){
+      score+=10;var nl=1+Math.floor(score/50);
+      if(nl!==level){level=nl;loop()}
+      if(score>hi){hi=score;try{localStorage.setItem('ls-snake-hi',hi)}catch(e){}}
+      place();hud();
+    }else snake.pop();
+    draw();
+  }
+  function end(){over=true;running=false;clearInterval(timer);draw();
+    cx.fillStyle='rgba(6,10,20,.78)';cx.fillRect(0,0,cv.width,cv.height);
+    cx.fillStyle='#fff';cx.textAlign='center';cx.font='700 34px "Space Grotesk",sans-serif';cx.fillText('Fin del juego',cv.width/2,cv.height/2-8);
+    cx.font='500 15px "JetBrains Mono",monospace';cx.fillStyle='#8fa0c0';cx.fillText('Puntos: '+score+' · pulsa Jugar',cv.width/2,cv.height/2+24)}
+  function draw(){
+    cx.fillStyle='#060a14';cx.fillRect(0,0,cv.width,cv.height);
+    cx.strokeStyle='rgba(120,160,255,.06)';cx.lineWidth=1;
+    for(var i=1;i<N;i++){cx.beginPath();cx.moveTo(i*S,0);cx.lineTo(i*S,cv.height);cx.stroke();cx.beginPath();cx.moveTo(0,i*S);cx.lineTo(cv.width,i*S);cx.stroke()}
+    cx.shadowColor='#ffcf5e';cx.shadowBlur=14;cx.fillStyle='#ffcf5e';
+    cx.beginPath();cx.arc(food.x*S+S/2,food.y*S+S/2,S/2.8,0,Math.PI*2);cx.fill();
+    cx.shadowColor='#2f8cff';cx.shadowBlur=12;
+    snake.forEach(function(s,i){cx.fillStyle=i===0?'#9fd2ff':'#2f8cff';cx.fillRect(s.x*S+2,s.y*S+2,S-4,S-4)});
+    cx.shadowBlur=0;
+  }
+  function turn(d){
+    var v=V[d];if(!v)return;
+    if(v[0]===-dir[0]&&v[1]===-dir[1])return;
+    next=v;
+  }
+  function start(){reset();running=true;loop();draw()}
+
+  $('start').onclick=start;
+  $('pause').onclick=function(){if(!running)return;paused=!paused;this.textContent=paused?'▶ Seguir':'⏸ Pausa'};
+  document.querySelector('.dpad').addEventListener('click',function(e){var d=e.target.dataset.d;if(d){if(!running&&!over&&!snake)return;turn(d)}});
+  document.addEventListener('keydown',function(e){
+    var m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r',W:'u',S:'d',A:'l',D:'r'}[e.key];
+    if(m){e.preventDefault();turn(m)}
+    else if(e.key===' '){e.preventDefault();if(!running)start();else $('pause').click()}
+  });
+  var tx,ty;
+  cv.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+  cv.addEventListener('touchend',function(e){
+    if(tx==null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;
+    turn(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'));tx=null;
+  });
+  reset();draw();
+  cx.fillStyle='rgba(6,10,20,.6)';cx.fillRect(0,0,cv.width,cv.height);
+  cx.fillStyle='#fff';cx.textAlign='center';cx.font='700 30px "Space Grotesk",sans-serif';cx.fillText('Pulsa Jugar o Espacio',cv.width/2,cv.height/2);
+})();
+</script>
+</body>
+</html>
