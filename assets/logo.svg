@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Robot azul con sombrero blanco y tuerca, logo de LABOTSIRC STUDIOS">
+  <defs>
+    <linearGradient id="head" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#e9f1ff"/><stop offset="0.55" stop-color="#b4cffa"/><stop offset="1" stop-color="#5f98ee"/>
+    </linearGradient>
+    <linearGradient id="hat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfdcf6"/>
+    </linearGradient>
+    <linearGradient id="brim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bccdf0"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f6bf0"/><stop offset="1" stop-color="#0c2f9c"/>
+    </linearGradient>
+    <linearGradient id="ear" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a9bff"/><stop offset="1" stop-color="#1448bd"/>
+    </linearGradient>
+    <linearGradient id="gearfill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f4658"/><stop offset="1" stop-color="#262b38"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#000" flood-opacity=".4"/></filter>
+  </defs>
+
+  <!-- tuerca -->
+  <path d="M446.6 219.6 L492.6 230.6 L492.6 281.4 L446.6 292.4 L444.9 300.3 L442.9 308.2 L440.5 315.9 L437.8 323.6 L434.8 331.2 L431.5 338.6 L462.4 374.6 L432.5 415.6 L388.8 397.4 L382.8 402.9 L376.5 408.0 L370.0 412.9 L363.4 417.6 L356.5 421.9 L349.5 426.0 L353.3 473.2 L305.0 488.9 L280.3 448.5 L272.2 449.3 L264.1 449.8 L256.0 450.0 L247.9 449.8 L239.8 449.3 L231.7 448.5 L207.0 488.9 L158.7 473.2 L162.5 426.0 L155.5 421.9 L148.6 417.6 L142.0 412.9 L135.5 408.0 L129.2 402.9 L123.2 397.4 L79.5 415.6 L49.6 374.6 L80.5 338.6 L77.2 331.2 L74.2 323.6 L71.5 315.9 L69.1 308.2 L67.1 300.3 L65.4 292.4 L19.4 281.4 L19.4 230.6 L65.4 219.6 L67.1 211.7 L69.1 203.8 L71.5 196.1 L74.2 188.4 L77.2 180.8 L80.5 173.4 L49.6 137.4 L79.5 96.4 L123.2 114.6 L129.2 109.1 L135.5 104.0 L142.0 99.1 L148.6 94.4 L155.5 90.1 L162.5 86.0 L158.7 38.8 L207.0 23.1 L231.7 63.5 L239.8 62.7 L247.9 62.2 L256.0 62.0 L264.1 62.2 L272.2 62.7 L280.3 63.5 L305.0 23.1 L353.3 38.8 L349.5 86.0 L356.5 90.1 L363.4 94.4 L370.0 99.1 L376.5 104.0 L382.8 109.1 L388.8 114.6 L432.5 96.4 L462.4 137.4 L431.5 173.4 L434.8 180.8 L437.8 188.4 L440.5 196.1 L442.9 203.8 L444.9 211.7Z" fill="url(#gearfill)" stroke="#5a97ea" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="156" fill="#232834" stroke="#5a97ea" stroke-width="3"/>
+
+  <!-- robot -->
+  <g filter="url(#sh)">
+    <!-- orejas -->
+    <rect x="98" y="322" width="46" height="84" rx="16" fill="url(#ear)" stroke="#123a96" stroke-width="3"/>
+    <rect x="108" y="334" width="14" height="58" rx="7" fill="#8fc4ff" opacity=".85"/>
+    <rect x="368" y="322" width="46" height="84" rx="16" fill="url(#ear)" stroke="#123a96" stroke-width="3"/>
+    <rect x="390" y="334" width="14" height="58" rx="7" fill="#8fc4ff" opacity=".85"/>
+    <!-- cabeza -->
+    <rect x="138" y="280" width="236" height="170" rx="30" fill="url(#head)" stroke="#173f94" stroke-width="3"/>
+    <rect x="150" y="292" width="212" height="20" rx="10" fill="#fff" opacity=".35"/>
+    <!-- ojos y boca -->
+    <rect x="188" y="346" width="42" height="42" rx="5" fill="#0d1424"/>
+    <rect x="282" y="346" width="42" height="42" rx="5" fill="#0d1424"/>
+    <rect x="216" y="410" width="80" height="12" rx="6" fill="#0d1424"/>
+    <!-- sombrero: copa -->
+    <path d="M160 236 C158 170 178 118 214 112 C236 108 244 124 258 124 C272 124 280 108 302 112 C338 118 356 170 354 236 Z" fill="url(#hat)" stroke="#1b3f94" stroke-width="3" stroke-linejoin="round"/>
+    <!-- banda -->
+    <path d="M158 206 Q256 232 356 206 L354 252 Q256 278 160 252 Z" fill="url(#band)" stroke="#102f84" stroke-width="2"/>
+    <path d="M166 214 Q256 238 348 214" fill="none" stroke="#7fb0ff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <!-- ala -->
+    <path d="M58 262 C60 238 150 238 256 238 C362 238 452 238 454 262 C452 292 360 306 256 306 C152 306 60 292 58 262 Z" fill="url(#brim)" stroke="#1b3f94" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M90 266 C140 286 372 286 424 266" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+  </g>
+</svg>
